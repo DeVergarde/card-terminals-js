@@ -1,0 +1,15 @@
+{
+	"//": "SPDX-License-Identifier: ISC",
+	"license": "ISC",
+	"private": true,
+	"type": "module",
+	"exports": "./client.js",
+	"peerDependencies": {
+		"serialport": "^13.0.0"
+	},
+	"peerDependenciesMeta": {
+		"serialport": {
+			"optional": true
+		}
+	}
+}

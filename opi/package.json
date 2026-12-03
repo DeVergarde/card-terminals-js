@@ -1,0 +1,7 @@
+{
+	"//": "SPDX-License-Identifier: ISC",
+	"license": "ISC",
+	"private": true,
+	"type": "module",
+	"exports": "./index.js"
+}

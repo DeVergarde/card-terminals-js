@@ -1,0 +1,18 @@
+{
+	"name": "card-terminals-js",
+	"private": true,
+	"type": "module",
+	"license": "ISC",
+	"description": "Local card-terminal clients in plain JavaScript (Web Streams transports, Node adapters and tests)",
+	"scripts": {
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage"
+	},
+	"devDependencies": {
+		"@vitest/coverage-v8": "4.1.12",
+		"vitest": "4.1.12"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}

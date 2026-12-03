@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: ISC
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Every JavaScript file carries a licence header
+        run: |
+          missing=$(git ls-files '*.js' | xargs grep -L 'SPDX-License-Identifier' || true)
+          if [ -n "$missing" ]; then echo "Missing SPDX header:"; echo "$missing"; exit 1; fi
+      # The 100% coverage gate is calibrated on Node 22 (the pinned LTS). V8 attributes
+      # statements slightly differently on newer Node versions (Node 24 reports 99.5% in
+      # one file with every test passing), so newer versions run the tests without the gate.
+      - name: Tests and 100% coverage (OPI, OPI serial, CCV two-step, JSONPOS)
+        if: matrix.node == 22
+        run: npm run test:coverage
+      - name: Tests
+        if: matrix.node != 22
+        run: npm test
