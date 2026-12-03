@@ -18,6 +18,10 @@ Specification notes in `docs/` (CC0): `ccv-two-step-rs232.pdf`, `opi-nl-framing.
 
 All adapters are covered 100% (lines, branches, functions, statements; enforced per file by the test configuration) and tested against seeded fuzz input, mid-stream joins and disconnects at every byte; see each adapter's README for what is and is not guaranteed.
 
+## Maintenance
+
+This library exists for the card-terminal needs of the project that uses it, and is maintained to that extent. It is not published to npm and is not meant as a general community package: use it by pinning a release tag or commit from git (for example `github:DeVergarde/card-terminals-js#v0.1.0`). Issues and pull requests are welcome, but there is no support or release-schedule promise.
+
 ## How the specifications were obtained
 
 Protocol facts here come from public documentation, from interoperability research and from our own observations of our own devices, written in our own words. We do not copy vendor documents, tables or code, and nothing here depends on a confidentiality agreement. Facts that are not publicly corroborated are marked as such in each adapter's README and in `docs/`. If something here is wrong or should not be published, open an issue.
